@@ -65,7 +65,8 @@ process.on('message', (message) => {
   console.log('tts service>>>>', message)
   switch (message.cmd) {
     case 'tts':
-      ttsHandel(message.text)
+      console.log('文本转语音>>>>>' + message.text)
+      // ttsHandel(message.text)
       break
     case 'stop':
       stop()

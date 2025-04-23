@@ -54,8 +54,13 @@
 // export { tts }
 
 import ChildProcessManager from './child_process_manager'
+import OCRService from './ocr'
 
 const InitAsrTts = (): void => {
+  const ocrService = new OCRService({ lang: 'zhCN' })
+
+  ocrService.ocr('D:\\IdeaProjects\\win-control-serve-electron\\resources\\ocr\\test.png')
+
   // 麦克风流式语音监听
   const asrProcess = new ChildProcessManager(
     'D:\\IdeaProjects\\win-control-serve-electron\\src\\main\\asr-tts\\asr_streaming_paraformer.mjs'
@@ -65,12 +70,14 @@ const InitAsrTts = (): void => {
   asrProcess.on('started', (e, d) => {
     console.log('asr接收到消息', e, d)
   })
+  global.asrProcess = asrProcess
 
   const ttsProcess = new ChildProcessManager(
     'D:\\IdeaProjects\\win-control-serve-electron\\src\\main\\asr-tts\\tts_non_streaming_kokoro_zh_en.mjs'
   )
   ttsProcess.start()
   ttsProcess.send({ cmd: 'tts', text: '这是中文，this is a dog,中英切换，效果如何？' })
+  global.ttsProcess = ttsProcess
 }
 
 export { InitAsrTts }
